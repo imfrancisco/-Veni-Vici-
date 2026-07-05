@@ -1,0 +1,300 @@
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+/* ---------- Header ---------- */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-size: 2.6rem;
+  margin: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: #b9bbd6;
+  margin: 0.35rem 0 1.25rem;
+}
+
+.discover-btn {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  border: none;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 24px rgba(124, 92, 255, 0.35);
+  transition: transform 0.08s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.discover-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(255, 92, 168, 0.4);
+}
+
+.discover-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 280px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Seen-so-far history ---------- */
+.seen-area {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 1.1rem;
+  max-height: 640px;
+  overflow-y: auto;
+}
+
+.seen-area h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.seen-empty {
+  color: #aab;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.seen-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.seen-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+}
+
+.seen-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #eee;
+}
+
+.seen-label {
+  font-size: 0.85rem;
+  color: #cfd0e8;
+  line-height: 1.3;
+}
+
+/* ---------- Result card ---------- */
+.card-area {
+  min-height: 320px;
+}
+
+.card {
+  background: var(--card);
+  color: var(--text);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.dog-img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #eee;
+  display: block;
+}
+
+.dog-breed {
+  margin: 1rem 0 0.75rem;
+  font-size: 1.7rem;
+}
+
+.attributes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.attribute {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px dashed #e6e6f0;
+  padding-bottom: 0.5rem;
+}
+
+.attr-label {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.attr-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Clickable (bannable) values */
+.clickable {
+  font: inherit;
+  border: 1px solid transparent;
+  background: rgba(124, 92, 255, 0.1);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+
+.clickable:hover:not(:disabled) {
+  background: rgba(124, 92, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.clickable:disabled {
+  background: #f0f0f5;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* ---------- Temperament + chips ---------- */
+.temperament {
+  margin-top: 1rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.chip {
+  font: inherit;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  background: rgba(255, 92, 168, 0.12);
+  color: var(--accent-2);
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+
+.chip:hover {
+  background: rgba(255, 92, 168, 0.25);
+  transform: translateY(-1px);
+}
+
+.hint {
+  margin: 1rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Ban list ---------- */
+.ban-area {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 1.1rem;
+}
+
+.ban-area h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.ban-empty {
+  color: #aab;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.chip.banned {
+  background: rgba(255, 92, 92, 0.18);
+  color: #ffb3b3;
+}
+
+.chip.banned:hover {
+  background: rgba(255, 92, 92, 0.3);
+}
+
+/* ---------- States ---------- */
+.placeholder,
+.error {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: #cfd0e8;
+}
+
+.error {
+  color: #ffb3b3;
+  border: 1px solid rgba(255, 92, 92, 0.3);
+}
+
+.notice {
+  text-align: left;
+  color: #e7e8ff;
+  border-color: rgba(124, 92, 255, 0.4);
+  background: rgba(124, 92, 255, 0.08);
+}
+
+.notice h3 {
+  margin: 0 0 0.5rem;
+}
+
+.notice ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  line-height: 1.7;
+}
+
+.notice code {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  font-size: 0.85em;
+}
+
+.notice a {
+  color: #cdbcff;
+}
